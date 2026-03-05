@@ -1,0 +1,84 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<main>
+
+
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        Launch demo modal
+    </button>
+
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input class="mb-3" id="monedaInput" placeholder="Ingrese la cantidad" />
+                    <div class="d-flex">
+                        <div class="dropdown">
+                           
+                            <select name="Selecciones la moneda de entrada"  id="seleccionEntrada">
+
+                                <option value="entrada" disabled> Seleccione </option>
+                                <option value="AUD" id="s1"> AUD </option>
+                                <option value="BRL" id="r1"> BRL </option>
+                                <option value="CAD" id="m1"> CAD </option>
+                                <option value="CHF" id="d1"> CHF </option>
+
+                            </select>
+                        </div>
+                        <div class="dropdown">
+                            
+                            <select name="Selecciones la moneda de salida" id="seleccionSalida">
+                                
+                                <option value="salida" disabled> Seleccione </option>
+                                <option value="AUD" id="s1"> AUD </option>
+                                <option value="BRL" id="r1"> BRL </option>
+                                <option value="CAD" id="m1"> CAD </option>
+                                <option value="CHF" id="d1"> CHF </option>
+
+                            </select>
+                        </div>
+
+                        <button onclick="Convertir()">Convertir</button>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-column">
+                    <label>Resultado Convertido</label>
+                    <input id="resultado" disabled placeholder="" />
+                    <label>Taza usada</label>
+                    <input id="tazaResultado" disabled placeholder="" />
+                    <label>Fecha de rate</label>
+                    <input id="fecha" disabled placeholder="" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col"> Fecha</th>
+                <th scope="col">Amount</th>
+                <th scope="col">result</th>
+            </tr>
+        </thead>
+        <tbody id="tbody">
+            
+        </tbody>
+    </table>
+
+</main>
+<script src="~/Scripts/bootstrap.js"></script>
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/Cambio.js"></script>
